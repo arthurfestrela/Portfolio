@@ -1,25 +1,94 @@
-import { useClock } from '@/hooks/useClock'
+import { useEffect, useState } from 'react'
+import { Clock } from '@/components/ui/Clock'
+import { ThemeToggle } from '@/components/ThemeToggle'
 
-// 21st.dev: candidato natural para uma navbar pronta (ex.: "Navbar" / "Floating Navbar").
-// Se substituir, preserve os anchors (#work, #tech, #ai, #about, #contact) e o
-// `mix-blend-mode: difference` que faz o nav ficar legível sobre qualquer seção.
+const LINKS = [
+  { href: '#work', label: 'Projetos' },
+  { href: '#tech', label: 'Stack' },
+  { href: '#ai', label: 'IA' },
+  { href: '#about', label: 'Sobre' },
+  { href: '#contact', label: 'Contato' },
+]
+
 export function Header() {
-  const time = useClock()
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.documentElement.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.documentElement.style.overflow = ''
+    }
+  }, [open])
 
   return (
-    <nav>
-      <a href="#hero" className="logo" aria-label="Início">
-        <span className="name">ARTHUR.E</span>
-        <span className="sub">ESTRELA — DEV</span>
-      </a>
-      <div className="links">
-        <a href="#work">Projetos</a>
-        <a href="#tech">Stack</a>
-        <a href="#ai">IA</a>
-        <a href="#about">Sobre</a>
-        <a href="#contact">Contato</a>
-        <span className="clock">{time}</span>
+    <header className="fixed inset-x-0 top-0 z-50 h-(--nav) border-b border-hairline bg-canvas">
+      <div className="shell relative flex h-full items-center justify-between gap-6">
+        <a className="skip-link" href="#conteudo">
+          Pular para o conteúdo
+        </a>
+        <a href="#hero" aria-label="Início" className="flex flex-col gap-1 leading-none">
+          <span className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">ARTHUR.E</span>
+          <span className="font-mono text-[0.6875rem] tracking-[0.04em] text-ink-subtle">
+            ESTRELA — DEV
+          </span>
+        </a>
+
+        <div className="flex items-center gap-2 lg:gap-8">
+          <nav aria-label="Principal" className="max-lg:hidden">
+            <ul className="flex items-center gap-7 text-small font-medium">
+              {LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="nav-link">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <span className="font-mono text-label text-ink-subtle tabular-nums max-lg:hidden">
+            <Clock />
+          </span>
+          <ThemeToggle />
+          <button
+            type="button"
+            aria-label="Menu"
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            onClick={() => setOpen((v) => !v)}
+            className="grid size-11 cursor-pointer place-items-center rounded-md text-ink transition-colors duration-150 ease-ui hover:bg-surface-2 lg:hidden"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
+            </svg>
+          </button>
+        </div>
       </div>
-    </nav>
+
+      <div
+        id="menu-mobile"
+        hidden={!open}
+        className="fixed inset-x-0 top-(--nav) bottom-0 overscroll-contain bg-canvas lg:hidden"
+      >
+        <ul className="shell flex flex-col pt-4">
+          {LINKS.map((link) => (
+            <li key={link.href} className="border-b border-hairline">
+              <a
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="flex h-14 items-center text-lead font-medium text-ink"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
   )
 }

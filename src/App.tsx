@@ -1,7 +1,6 @@
 import { BootScreen } from '@/components/BootScreen'
 import { CustomCursor } from '@/components/CustomCursor'
 import { ScrollProgress } from '@/components/ScrollProgress'
-import { ThemeToggle } from '@/components/ThemeToggle'
 import { Header } from '@/components/layout/Header'
 import { Hero } from '@/components/sections/Hero'
 import { CobaltBand } from '@/components/sections/CobaltBand'
@@ -20,9 +19,8 @@ function App() {
       <ScrollProgress />
 
       <Header />
-      <ThemeToggle />
 
-      <main>
+      <main id="conteudo">
         <Hero />
         <CobaltBand />
         <Projects />

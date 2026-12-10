@@ -13,10 +13,13 @@ export function useTheme() {
     setTheme((prev) => {
       const next: Theme = prev === 'light' ? 'dark' : 'light'
       document.documentElement.classList.toggle('light', next === 'light')
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute('content', next === 'light' ? '#fafaf9' : '#08090a')
       try {
         localStorage.setItem(STORAGE_KEY, next)
       } catch {
-        /* localStorage indisponível (modo privado, etc.) — tema não persiste */
+        return next
       }
       return next
     })
