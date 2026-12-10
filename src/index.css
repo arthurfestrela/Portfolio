@@ -408,8 +408,7 @@
       animation: none;
     }
     .marquee__dup,
-    .marquee--second,
-    .marquee-toggle {
+    .marquee--second {
       display: none;
     }
   }

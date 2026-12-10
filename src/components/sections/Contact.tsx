@@ -21,7 +21,7 @@ export function Contact() {
               id="contact-h"
               data-moment="liquid-type"
               data-moment-opts='{"strength": 0.9}'
-              className="mo-lt__type mt-6 text-giant font-medium text-ink"
+              className="mt-6 text-giant font-medium text-ink"
             >
               Vamos criar
               <br />

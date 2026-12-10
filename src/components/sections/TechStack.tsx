@@ -29,7 +29,7 @@ export function TechStack() {
               aria-label="Pausar animação das tecnologias"
               aria-pressed={paused}
               onClick={() => setPaused((p) => !p)}
-              className="marquee-toggle grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-hairline-strong text-ink-muted transition-colors duration-150 ease-ui hover:bg-surface-2 hover:text-ink"
+              className="marquee-toggle grid motion-reduce:hidden size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-hairline-strong text-ink-muted transition-colors duration-150 ease-ui hover:bg-surface-2 hover:text-ink"
             >
               <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
                 {paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M4 2h3v12H4zM9 2h3v12H9z" />}
