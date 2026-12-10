@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { Arrow } from '@/components/ui/Arrow'
 import { Clock } from '@/components/ui/Clock'
 import { Star } from '@/components/ui/Star'
-import { RingText } from '@/components/ui/RingText'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from '@/lib/motion'
 
@@ -21,7 +20,7 @@ export function Hero() {
         gsap.set(lead.lines, { yPercent: 105 })
         gsap.set('.hero-pop', { autoAlpha: 0, y: 24 })
         gsap.set('.hero-frame', { clipPath: 'inset(0 0 100% 0 round var(--round))' })
-        gsap.set('.hero-seal', { scale: 0, rotate: -120 })
+        gsap.set('.hero-photo', { yPercent: 40, autoAlpha: 0 })
 
         const tl = gsap.timeline({ paused: true })
         tl.to('.hero-frame', { clipPath: 'inset(0 0 0% 0 round var(--round))', duration: 1.2, ease: 'swap' })
@@ -29,7 +28,7 @@ export function Hero() {
           .to(low.chars, { yPercent: 0, duration: 1.1, stagger: 0.045 }, 0.5)
           .to(lead.lines, { yPercent: 0, duration: 1, stagger: 0.08 }, 0.8)
           .to('.hero-pop', { autoAlpha: 1, y: 0, duration: 1, stagger: 0.07 }, 0.9)
-          .to('.hero-seal', { scale: 1, rotate: 0, duration: 1.4, ease: 'back.out(1.6)' }, 0.95)
+          .to('.hero-photo', { yPercent: 0, autoAlpha: 1, duration: 1.4 }, 0.55)
 
         const play = () => tl.play()
         if (document.documentElement.dataset.ready) play()
@@ -44,6 +43,16 @@ export function Hero() {
             scrollTrigger: { trigger: '.hero-low-wrap', start: 'top 70%', end: 'bottom 15%', scrub: 0.6 },
           },
         )
+
+        gsap
+          .timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: { trigger: root.current, start: 'top top', end: () => `+=${window.innerHeight * 0.42}`, scrub: 0.5, invalidateOnRefresh: true },
+          })
+          .fromTo('.hero-photo-img', { filter: 'grayscale(0) contrast(1) brightness(1)' }, { filter: 'grayscale(1) contrast(1.5) brightness(0.9)', duration: 0.45 }, 0)
+          .fromTo('.hero-sil', { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.35)
+          .fromTo('.hero-photo-img', { opacity: 1 }, { opacity: 0, duration: 0.2 }, 0.6)
+          .to('.hero-photo-inner', { yPercent: -6, scale: 1.04, duration: 1 }, 0)
 
         gsap.to('.hero-name', {
           yPercent: -12,
@@ -78,7 +87,7 @@ export function Hero() {
             </p>
           </div>
 
-          <h1 id="hero-h" className="hero-name display relative mt-[clamp(16px,2.5vw,36px)] flex flex-col text-mega text-ink">
+          <h1 id="hero-h" className="hero-name display relative z-1 mt-[clamp(16px,2.5vw,36px)] flex flex-col text-mega text-ink">
             <span className="hero-top block">ARTHUR</span>
             <span className="hero-low-wrap relative block">
               <span className="hero-low outline-text block">ESTRELA</span>
@@ -88,12 +97,12 @@ export function Hero() {
             </span>
           </h1>
 
-          <div className="mt-[clamp(20px,3vw,44px)] grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-6">
-            <p className="hero-lead max-w-[36rem] text-lead text-pretty text-ink-muted lg:col-span-6">
+          <div className="relative z-1 mt-[clamp(20px,3vw,44px)] flex flex-col items-start gap-6 md:max-w-[58%]">
+            <p className="hero-lead max-w-[36rem] text-lead text-pretty text-ink-muted">
               Construo <strong className="font-semibold text-ink">produtos SaaS e experiências digitais</strong> que unem estética
               precisa e performance técnica — do primeiro protótipo ao deploy em produção.
             </p>
-            <div className="hero-pop flex lg:col-span-3 lg:col-start-10 lg:justify-end">
+            <div className="hero-pop flex max-sm:w-full">
               <Magnetic>
                 <a href="#work" className="btn btn--primary max-sm:w-full" data-cursor="link">
                   <span>Ver projetos</span>
@@ -103,8 +112,19 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="hero-seal pointer-events-none absolute top-[clamp(64px,9vw,132px)] right-[clamp(16px,3vw,48px)] size-[clamp(96px,11vw,168px)] max-md:hidden">
-            <RingText text="Full Stack Developer — Bahia, Brasil — " />
+          <div className="hero-photo pointer-events-none absolute right-[clamp(8px,4vw,72px)] bottom-0 z-0 h-[86%] max-md:hidden" aria-hidden="true">
+            <div className="hero-photo-inner relative h-full origin-bottom">
+              <img
+                src="/images/arthur.webp"
+                alt=""
+                width={390}
+                height={707}
+                decoding="async"
+                fetchPriority="high"
+                className="hero-photo-img h-full w-auto object-contain object-bottom"
+              />
+              <div className="hero-sil absolute inset-0 bg-accent opacity-0 [mask-image:url(/images/arthur.webp)] [mask-position:bottom] [mask-repeat:no-repeat] [mask-size:contain]" />
+            </div>
           </div>
         </div>
 
