@@ -7,6 +7,9 @@ import { Star } from '@/components/ui/Star'
 import { techIcon } from '@/presentation/techIcons'
 import { gsap, useGSAP, MOTION_OK } from '@/lib/motion'
 
+const FEATURED = 'Estoquei.ia'
+const ordered = [...projects].sort((a, b) => Number(b.title === FEATURED) - Number(a.title === FEATURED))
+
 const LAYOUT = [
   'lg:col-span-7 lg:row-span-2',
   'lg:col-span-5',
@@ -116,10 +119,10 @@ export function Projects() {
           className="proj-ghost display pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[22vw] leading-none text-ink/[0.06] max-lg:hidden"
           aria-hidden="true"
         >
-          {projects[0]?.title}
+          {ordered[0]?.title}
         </span>
         <ul className="wrap relative grid grid-cols-1 gap-3 lg:grid-cols-12 lg:grid-rows-[auto_auto_auto]">
-          {projects.map((project, i) => (
+          {ordered.map((project, i) => (
             <li key={project.title} className={`proj-card flex ${LAYOUT[i] ?? 'lg:col-span-6'}`}>
               <ProjectWindow project={project} lead={i === 0} />
             </li>
