@@ -26,6 +26,23 @@ interface EffectGroundProps {
 export function EffectGround({ effect, seed, params, className = '' }: EffectGroundProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [theme, setTheme] = useState(() => document.documentElement.classList.contains('light'))
+  const [near, setNear] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true)
+          io.disconnect()
+        }
+      },
+      { rootMargin: '600px 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement
@@ -36,7 +53,7 @@ export function EffectGround({ effect, seed, params, className = '' }: EffectGro
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || !near) return
     let control: FxControl | undefined
     let cancelled = false
     import(/* @vite-ignore */ FX_URL)
@@ -52,7 +69,7 @@ export function EffectGround({ effect, seed, params, className = '' }: EffectGro
       cancelled = true
       control?.destroy?.()
     }
-  }, [effect, seed, params, theme])
+  }, [effect, seed, params, theme, near])
 
   return <div ref={ref} data-fx={effect} data-fx-seed={seed} aria-hidden="true" className={className} />
 }
