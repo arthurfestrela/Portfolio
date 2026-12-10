@@ -1,7 +1,3 @@
-import { BootScreen } from '@/components/BootScreen'
-import { CustomCursor } from '@/components/CustomCursor'
-import { ScrollProgress } from '@/components/ScrollProgress'
-import { ThemeToggle } from '@/components/ThemeToggle'
 import { Header } from '@/components/layout/Header'
 import { Hero } from '@/components/sections/Hero'
 import { CobaltBand } from '@/components/sections/CobaltBand'
@@ -11,27 +7,25 @@ import { AIEdge } from '@/components/sections/AIEdge'
 import { About } from '@/components/sections/About'
 import { Certifications } from '@/components/sections/Certifications'
 import { Contact } from '@/components/sections/Contact'
+import { useKitRuntime } from '@/hooks/useKitRuntime'
 
 function App() {
+  useKitRuntime()
+
   return (
     <>
-      <BootScreen />
-      <CustomCursor />
-      <ScrollProgress />
-
       <Header />
-      <ThemeToggle />
 
-      <main>
-        <Hero />
-        <CobaltBand />
+      <main id="conteudo">
+        <Hero band={<CobaltBand />} />
         <Projects />
         <TechStack />
         <AIEdge />
         <About />
         <Certifications />
-        <Contact />
       </main>
+
+      <Contact />
     </>
   )
 }

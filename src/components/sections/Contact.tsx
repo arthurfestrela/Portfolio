@@ -1,52 +1,60 @@
-import { useReveal } from '@/hooks/useReveal'
 import { Footer } from '@/components/layout/Footer'
 import { ContactForm } from './ContactForm'
 
-// 21st.dev: se quiser trocar o formulário por um componente pronto (ex.: "Contact Form"),
-// mantenha `submitContactForm` em src/lib/contact.ts como camada de envio.
-export function Contact() {
-  const statusRef = useReveal<HTMLDivElement>()
-  const headingRef = useReveal<HTMLHeadingElement>()
-  const infoRef = useReveal<HTMLDivElement>()
+const SOCIALS = [
+  { href: 'https://www.instagram.com/arthurfestrela/', label: 'Instagram' },
+  { href: 'https://www.linkedin.com/in/arthur-estrela-56a571316/', label: 'LinkedIn' },
+  { href: 'https://github.com/arthurfestrela', label: 'GitHub' },
+]
 
+export function Contact() {
   return (
-    <footer id="contact">
-      <div className="wrap">
-        <div ref={statusRef} className="status reveal">
-          <span className="dot" />
-          <span className="mono">Disponível para projetos</span>
-        </div>
-        <h2 ref={headingRef} className="display giant reveal">
-          Vamos criar
-          <br />
-          <span className="alt">juntos?</span>
-        </h2>
-        <div className="contact-grid">
-          <div ref={infoRef} className="contact-info reveal">
-            <p>
+    <footer id="contact" className="closing section flex flex-col" aria-labelledby="contact-h">
+      <div className="wrap flex flex-1 flex-col">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-6">
+          <div className="flex flex-col lg:col-span-6">
+            <div className="flex items-center gap-2.5">
+              <span className="eyebrow text-ink-muted">Disponível para projetos</span>
+              <span className="live-dot" aria-hidden="true" />
+            </div>
+            <h2
+              id="contact-h"
+              data-moment="liquid-type"
+              data-moment-opts='{"strength": 0.9}'
+              className="mt-6 text-giant font-medium text-ink"
+            >
+              Vamos criar
+              <br />
+              <span className="text-ink-subtle">juntos?</span>
+            </h2>
+            <p className="mt-10 max-w-[42ch] text-lead text-pretty text-ink-muted">
               Tem um projeto em mente? Me manda uma mensagem ou entre em contato direto pelo
               e-mail. Respondo em até 24h.
             </p>
-            <a href="mailto:arthurfestrela@gmail.com" className="email-link">
+            <a
+              href="mailto:arthurfestrela@gmail.com"
+              className="m-link mt-6 self-start text-[clamp(1.25rem,1rem+1vw,1.625rem)] font-medium tracking-[-0.02em] break-all text-ink"
+            >
               arthurfestrela@gmail.com
             </a>
-            <div className="socials">
-              <a href="https://www.instagram.com/arthurfestrela/" target="_blank" rel="noopener">
-                Instagram
-              </a>
-              <a
-                href="https://www.linkedin.com/in/arthur-estrela-56a571316/"
-                target="_blank"
-                rel="noopener"
-              >
-                LinkedIn
-              </a>
-              <a href="https://github.com/arthurfestrela" target="_blank" rel="noopener">
-                GitHub
-              </a>
-            </div>
+            <ul className="mt-4 flex flex-wrap gap-x-6">
+              {SOCIALS.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="nav-link inline-flex min-h-11 items-center text-small font-medium"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ContactForm />
+          <div className="lg:col-span-5 lg:col-start-8">
+            <ContactForm />
+          </div>
         </div>
         <Footer />
       </div>
