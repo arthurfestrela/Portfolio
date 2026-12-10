@@ -8,7 +8,7 @@ function TechCard({ tech }: { tech: Tech }) {
   return (
     <div className="flex w-48 shrink-0 flex-col items-start gap-4 max-sm:w-32 motion-reduce:w-auto">
       <TechMark name={tech.name} src={tech.icon} alt={tech.name} size="xl" />
-      <span className="text-h3 font-medium tracking-[-0.01em] text-ink max-sm:text-body">{tech.name}</span>
+      <span translate="no" className="text-h3 font-medium tracking-[-0.01em] text-ink max-sm:text-body">{tech.name}</span>
     </div>
   )
 }

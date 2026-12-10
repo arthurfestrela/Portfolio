@@ -61,7 +61,7 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <h3 className="text-[1.5rem] leading-tight font-medium tracking-[-0.025em] text-ink">
+        <h3 className="text-[1.5rem] leading-tight font-medium tracking-[-0.025em] text-balance text-ink">
           {project.title}
         </h3>
         <p className="max-w-[68ch] text-body text-pretty text-ink-muted">{project.description}</p>
@@ -72,7 +72,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.stack.map((tech) => (
             <li key={tech} className="chip h-7 pl-1 text-ink">
               <TechMark name={tech} size="sm" />
-              <span className={techIcon(tech) ? '' : 'pl-1'}>{tech}</span>
+              <span translate="no" className={techIcon(tech) ? '' : 'pl-1'}>{tech}</span>
             </li>
           ))}
         </ul>
@@ -88,7 +88,7 @@ function ProjectCard({ project }: { project: Project }) {
                 key={link.label}
                 className="inline-flex items-center gap-1.5 text-small font-medium text-ink"
               >
-                <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-bottom-left bg-no-repeat pb-0.5 transition-[background-size] duration-150 ease-ui group-hover:bg-[length:100%_1px] group-focus-visible:bg-[length:100%_1px]">
+                <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-bottom-left bg-no-repeat pb-0.5 transition-[background-size] duration-150 ease-ui group-hover:bg-[length:100%_1px] group-focus-within:bg-[length:100%_1px]">
                   {link.label}
                 </span>
                 <ExternalArrow />

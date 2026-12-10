@@ -74,7 +74,7 @@ export function ContactForm() {
           className="send-btn btn btn--primary max-sm:w-full"
           disabled={state === 'sending'}
         >
-          <span>{LABELS[state]}</span>
+          <span aria-live="polite">{LABELS[state]}</span>
         </button>
         <p
           id="form-feedback"

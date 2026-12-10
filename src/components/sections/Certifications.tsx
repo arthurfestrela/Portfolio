@@ -118,7 +118,7 @@ function BookCard({ book }: { book: Book }) {
         />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-6">
-        <h3 className="text-h3 font-medium text-ink">{book.title}</h3>
+        <h3 className="text-h3 font-medium text-balance text-ink">{book.title}</h3>
         <p className="text-small text-ink-muted">
           {book.author} — <b className="font-medium text-ink">{book.publisher}</b>
         </p>

@@ -226,7 +226,7 @@
 
 @layer components {
   .wrap {
-    width: min(100% - 2 * var(--gut), 80rem);
+    width: min(100% - 2 * max(var(--gut), env(safe-area-inset-left), env(safe-area-inset-right)), 80rem);
     margin-inline: auto;
   }
 
