@@ -27,25 +27,25 @@ export function Header() {
   }, [open])
 
   return (
-    <header className="nav fixed inset-x-0 top-0 z-50 h-(--nav) border-b border-hairline bg-canvas">
+    <header className="nav fixed inset-x-0 top-0 z-50 h-(--nav) bg-canvas/90 backdrop-blur-md">
       <div className="wrap relative flex h-full items-center justify-between gap-6">
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
         </a>
         <a href="#hero" aria-label="Início" className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1 leading-none">
-          <span className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">ARTHUR.E</span>
-          <span className="font-mono text-[0.6875rem] tracking-[0.04em] text-ink-subtle">
+          <span className="display text-[1.5rem] leading-none text-ink">ARTHUR.E</span>
+          <span className="font-mono text-[0.6875rem] tracking-[0.08em] text-ink-subtle">
             ESTRELA — DEV
           </span>
         </a>
 
         <div className="flex items-center gap-2 lg:gap-8">
           <nav aria-label="Principal" className="max-lg:hidden">
-            <ul className="flex items-center gap-7 text-small font-medium">
+            <ul className="flex items-center gap-2 text-small font-medium">
               {LINKS.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="nav-link">
-                    {link.label}
+                  <a href={link.href} className="nav-link tag h-10 px-4 font-sans text-[0.875rem] tracking-[0.02em] normal-case">
+                    <span data-text={link.label}>{link.label}</span>
                   </a>
                 </li>
               ))}
@@ -61,7 +61,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             onClick={() => setOpen((v) => !v)}
-            className="grid size-11 cursor-pointer place-items-center rounded-md text-ink transition-colors duration-150 ease-ui hover:bg-surface-2 lg:hidden"
+            className="grid size-11 cursor-pointer place-items-center rounded-full border-[1.5px] border-hairline-strong text-ink lg:hidden"
           >
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true">
               {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
@@ -77,11 +77,11 @@ export function Header() {
       >
         <ul className="wrap flex flex-col pt-4">
           {LINKS.map((link) => (
-            <li key={link.href} className="border-b border-hairline">
+            <li key={link.href} className="border-b-[1.5px] border-hairline-strong">
               <a
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="flex h-14 items-center text-lead font-medium text-ink"
+                className="display flex h-20 items-center text-[2.5rem] text-ink"
               >
                 {link.label}
               </a>

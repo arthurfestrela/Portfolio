@@ -9,7 +9,7 @@ function formatTime(): string {
   })
 }
 
-/** Hora local de Salvador/BA (GMT-3), atualizada a cada segundo. */
+
 export function useClock(): string {
   const [time, setTime] = useState(formatTime)
 
