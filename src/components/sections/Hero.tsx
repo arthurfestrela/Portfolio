@@ -117,8 +117,8 @@ export function Hero() {
               <img
                 src="/images/arthur.webp"
                 alt=""
-                width={390}
-                height={707}
+                width={443}
+                height={759}
                 decoding="async"
                 fetchPriority="high"
                 className="hero-photo-img h-full w-auto object-contain object-bottom"
