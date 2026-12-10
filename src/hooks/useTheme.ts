@@ -11,14 +11,14 @@ type DocWithVT = Document & {
 
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() =>
-    document.documentElement.classList.contains('light') ? 'light' : 'dark'
+    document.documentElement.classList.contains('dark') ? 'dark' : 'light'
   )
 
   const apply = useCallback((next: Theme) => {
-    document.documentElement.classList.toggle('light', next === 'light')
+    document.documentElement.classList.toggle('dark', next === 'dark')
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', next === 'light' ? '#fbefe2' : '#141329')
+      ?.setAttribute('content', next === 'dark' ? '#171512' : '#f2ead8')
     try {
       localStorage.setItem(STORAGE_KEY, next)
     } catch {
@@ -28,7 +28,7 @@ export function useTheme() {
 
   const toggleTheme = useCallback(
     (origin?: HTMLElement) => {
-      const next: Theme = theme === 'light' ? 'dark' : 'light'
+      const next: Theme = theme === 'dark' ? 'light' : 'dark'
       const doc = document as DocWithVT
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       if (!doc.startViewTransition || reduced || !origin) {

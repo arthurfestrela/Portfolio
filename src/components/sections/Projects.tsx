@@ -53,7 +53,7 @@ export function Projects() {
           scrollTrigger: {
             trigger: stage,
             start: () => `top ${parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav')) || 72}px`,
-            end: '+=140%',
+            end: '+=90%',
             pin: true,
             scrub: 0.8,
             invalidateOnRefresh: true,
@@ -163,7 +163,7 @@ function ProjectWindow({ project, lead }: { project: Project; lead: boolean }) {
 
       <div className={`relative flex flex-1 flex-col gap-4 ${lead ? 'p-[clamp(20px,3vw,40px)]' : 'p-6'}`}>
         <div className="flex items-start justify-between gap-4">
-          <h3 className={`display leading-[0.9] ${lead ? 'text-[clamp(3.5rem,2rem+6vw,8.5rem)]' : 'text-[clamp(2.25rem,1.5rem+2vw,3.5rem)]'}`}>
+          <h3 className={`display leading-[0.9] ${lead ? 'text-[clamp(2.25rem,1rem+5.5vw,7.5rem)]' : 'text-[clamp(1.875rem,1.25rem+1.8vw,3rem)]'}`}>
             {project.title}
           </h3>
           <span

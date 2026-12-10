@@ -47,7 +47,7 @@ export function Certifications() {
           </ul>
         </div>
 
-        <div className="flex flex-col pt-[clamp(72px,10vw,160px)]">
+        <div className="flex flex-col pt-[clamp(56px,7vw,112px)]">
           <div className="mb-10 flex flex-col gap-4 max-sm:mb-8">
             <span className="tag self-start">Leituras</span>
             <h3 className="display text-[clamp(2.75rem,1.5rem+5vw,6rem)] leading-[0.9] text-ink">Livros lidos</h3>

@@ -3,7 +3,6 @@ import { Arrow } from '@/components/ui/Arrow'
 import { Clock } from '@/components/ui/Clock'
 import { Star } from '@/components/ui/Star'
 import { RingText } from '@/components/ui/RingText'
-import { CobaltBand } from '@/components/sections/CobaltBand'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from '@/lib/motion'
 
@@ -65,11 +64,7 @@ export function Hero() {
   )
 
   return (
-    <section ref={root} id="hero" className="relative pt-[calc(var(--nav)+12px)]" aria-labelledby="hero-h">
-      <div className="hero-pop">
-        <CobaltBand tone="fill" />
-      </div>
-
+    <section ref={root} id="hero" className="relative pt-[calc(var(--nav)+8px)]" aria-labelledby="hero-h">
       <div className="wrap pt-3 pb-3">
         <div className="hero-frame panel overflow-hidden px-[clamp(16px,3vw,48px)] pt-[clamp(20px,3vw,40px)] pb-[clamp(16px,2.4vw,36px)]">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -124,8 +119,8 @@ export function Hero() {
               <Clock /> GMT-3
             </dd>
           </div>
-          <div className="hero-pop panel flex flex-col gap-2 bg-accent px-6 py-5 text-accent-ink [border-color:var(--accent)]">
-            <dt className="eyebrow text-accent-ink/80">Status</dt>
+          <div className="hero-pop panel flex flex-col gap-2 bg-petrol px-6 py-5 text-petrol-ink [border-color:var(--petrol)]">
+            <dt className="eyebrow text-petrol-ink/75">Status</dt>
             <dd className="display flex items-center gap-3 text-[clamp(1.25rem,1rem+0.9vw,1.75rem)] leading-none">
               <span className="name-case">DISPONÍVEL PARA PROJETOS</span>
             </dd>

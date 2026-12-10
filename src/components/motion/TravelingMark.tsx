@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { gsap, useGSAP, MOTION_OK } from '@/lib/motion'
 
 const POSES = [
-  { id: '#hero', x: '74vw', y: '62vh', rotate: -14, scale: 0.62 },
+  { id: '#hero', x: '108vw', y: '40vh', rotate: -40, scale: 0.6 },
   { id: '#work', x: '-8vw', y: '30vh', rotate: 12, scale: 0.7 },
   { id: '#tech', x: '78vw', y: '4vh', rotate: -30, scale: 0.5 },
   { id: '#ai', x: '62vw', y: '10vh', rotate: 8, scale: 1.15 },

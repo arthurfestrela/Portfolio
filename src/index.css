@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(html:not(.light), html:not(.light) *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @font-face {
-  font-family: 'Anton';
-  src: url('/fonts/anton.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage.woff2') format('woff2');
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Anton';
-  src: url('/fonts/anton-ext.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-ext.woff2') format('woff2');
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Space Grotesk';
-  src: url('/fonts/space-grotesk.woff2') format('woff2');
-  font-weight: 300 700;
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans.woff2') format('woff2');
+  font-weight: 100 1000;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Space Grotesk';
-  src: url('/fonts/space-grotesk-ext.woff2') format('woff2');
-  font-weight: 300 700;
+  font-family: 'DM Sans';
+  src: url('/fonts/dm-sans-ext.woff2') format('woff2');
+  font-weight: 100 1000;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -48,58 +48,62 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --canvas: #141329;
-  --surface-1: #1b1a36;
-  --surface-2: #232244;
-  --surface-3: #2c2b52;
-  --hairline: rgb(253 240 227 / 0.14);
-  --hairline-strong: rgb(253 240 227 / 0.85);
-  --ink: #fdf0e3;
-  --ink-muted: rgb(253 240 227 / 0.72);
-  --ink-subtle: #a3a1c4;
-  --accent: #4169e1;
-  --accent-hover: #5579ea;
-  --accent-ink: #fdf0e3;
-  --accent-text: #8ea6ff;
-  --accent-subtle: rgb(65 105 225 / 0.2);
-  --ring: #8ea6ff;
-  --live: #7ee2a8;
-  --invert: #fdf0e3;
-  --invert-ink: #141329;
+  --canvas: #f2ead8;
+  --surface-1: #ebe1cb;
+  --surface-2: #e3d6bc;
+  --surface-3: #d9caac;
+  --hairline: rgb(23 21 18 / 0.14);
+  --hairline-strong: #171512;
+  --ink: #171512;
+  --ink-muted: rgb(23 21 18 / 0.76);
+  --ink-subtle: #6b665e;
+  --accent: #e8452c;
+  --accent-hover: #d23a22;
+  --accent-ink: #f2ead8;
+  --accent-text: #c03a20;
+  --accent-subtle: rgb(232 69 44 / 0.14);
+  --petrol: #0f3b3d;
+  --petrol-ink: #f2ead8;
+  --ring: #c03a20;
+  --live: #1f8a4c;
+  --invert: #171512;
+  --invert-ink: #f2ead8;
 
   --gut: 40px;
   --nav: 72px;
-  --padt: 128px;
-  --padb: 72px;
+  --padt: 96px;
+  --padb: 48px;
   --round: 32px;
   --stroke: 1.5px;
 
-  --font-display: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Helvetica Neue', sans-serif;
 }
 
-:root.light {
-  color-scheme: light;
+:root.dark {
+  color-scheme: dark;
 
-  --canvas: #fbefe2;
-  --surface-1: #f6e5d3;
-  --surface-2: #efdbc6;
-  --surface-3: #e6cfb7;
-  --hairline: rgb(20 19 41 / 0.14);
-  --hairline-strong: rgb(20 19 41 / 0.9);
-  --ink: #141329;
-  --ink-muted: rgb(20 19 41 / 0.74);
-  --ink-subtle: #57557a;
-  --accent: #4169e1;
-  --accent-hover: #3457c7;
-  --accent-ink: #fdf0e3;
-  --accent-text: #2b4fc4;
-  --accent-subtle: rgb(65 105 225 / 0.14);
-  --ring: #2b4fc4;
-  --live: #1a7f37;
-  --invert: #141329;
-  --invert-ink: #fdf0e3;
+  --canvas: #171512;
+  --surface-1: #201d19;
+  --surface-2: #2a2621;
+  --surface-3: #35302a;
+  --hairline: rgb(242 234 216 / 0.14);
+  --hairline-strong: #f2ead8;
+  --ink: #f2ead8;
+  --ink-muted: rgb(242 234 216 / 0.74);
+  --ink-subtle: #a8a194;
+  --accent: #ec5234;
+  --accent-hover: #f26a4f;
+  --accent-ink: #171512;
+  --accent-text: #ff7a5c;
+  --accent-subtle: rgb(236 82 52 / 0.18);
+  --petrol: #13494b;
+  --petrol-ink: #f2ead8;
+  --ring: #ff7a5c;
+  --live: #6fd39a;
+  --invert: #f2ead8;
+  --invert-ink: #171512;
 }
 
 @media (max-width: 1023px) {
@@ -113,8 +117,8 @@
   :root {
     --gut: 14px;
     --nav: 64px;
-    --padt: 104px;
-    --padb: 48px;
+    --padt: 80px;
+    --padb: 32px;
     --round: 22px;
   }
 }
@@ -137,24 +141,26 @@
   --color-ring: var(--ring);
   --color-live: var(--live);
   --color-invert: var(--invert);
+  --color-petrol: var(--petrol);
+  --color-petrol-ink: var(--petrol-ink);
   --color-invert-ink: var(--invert-ink);
 
-  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
-  --font-display: 'Anton', 'Impact', 'Arial Narrow Bold', sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Helvetica Neue', sans-serif;
 
-  --text-mega: clamp(5.5rem, 1rem + 21.5vw, 24rem);
-  --text-mega--line-height: 0.84;
-  --text-mega--letter-spacing: -0.01em;
-  --text-giant: clamp(4rem, 1rem + 12vw, 13rem);
-  --text-giant--line-height: 0.86;
-  --text-giant--letter-spacing: -0.005em;
-  --text-h2: clamp(3.25rem, 1rem + 8.4vw, 9.5rem);
-  --text-h2--line-height: 0.88;
-  --text-h2--letter-spacing: 0;
-  --text-h3: clamp(1.5rem, 1.1rem + 1vw, 2rem);
-  --text-h3--line-height: 1.05;
-  --text-h3--letter-spacing: 0.005em;
+  --text-mega: clamp(4rem, 1rem + 14vw, 16rem);
+  --text-mega--line-height: 0.86;
+  --text-mega--letter-spacing: -0.045em;
+  --text-giant: clamp(3.25rem, 1rem + 8vw, 9.5rem);
+  --text-giant--line-height: 0.9;
+  --text-giant--letter-spacing: -0.045em;
+  --text-h2: clamp(2.75rem, 1rem + 6vw, 7rem);
+  --text-h2--line-height: 0.92;
+  --text-h2--letter-spacing: -0.04em;
+  --text-h3: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+  --text-h3--line-height: 1.1;
+  --text-h3--letter-spacing: -0.02em;
   --text-statement: clamp(1.5rem, 1.05rem + 1.4vw, 2.375rem);
   --text-statement--line-height: 1.15;
   --text-statement--letter-spacing: -0.02em;
@@ -268,8 +274,8 @@
 
   .display {
     font-family: var(--font-display);
-    font-weight: 400;
-    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
 
   .outline-text {
@@ -364,9 +370,9 @@
     border: var(--stroke) solid var(--hairline-strong);
     border-radius: 999px;
     font-family: var(--font-display);
-    font-size: 1.25rem;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
@@ -570,16 +576,16 @@
 }
 
 @layer components {
-  .chapter-accent {
-    --canvas: var(--accent);
-    --ink: #fdf0e3;
-    --ink-muted: rgb(253 240 227 / 0.86);
-    --ink-subtle: #dbe3ff;
-    --hairline: rgb(253 240 227 / 0.3);
-    --hairline-strong: #fdf0e3;
-    --accent-text: #fdf0e3;
-    --ring: #fdf0e3;
-    background: var(--accent);
+  .chapter-petrol {
+    --canvas: var(--petrol);
+    --ink: #f2ead8;
+    --ink-muted: rgb(242 234 216 / 0.84);
+    --ink-subtle: #a9c4c0;
+    --hairline: rgb(242 234 216 / 0.26);
+    --hairline-strong: #f2ead8;
+    --accent-text: #ff8a6e;
+    --ring: #ff8a6e;
+    background: var(--petrol);
     color: var(--ink);
   }
   .chapter-invert {
@@ -593,11 +599,13 @@
     color: var(--ink);
   }
   .chapter-invert .eyebrow,
-  .chapter-accent .eyebrow {
+  .chapter-petrol .eyebrow {
     color: var(--ink-subtle);
   }
   .mark-a {
-    font-size: min(38vw, 570px);
+    font-size: min(34vw, 520px);
+    font-weight: 800;
+    letter-spacing: -0.06em;
   }
   .mark-a::before {
     content: 'A';

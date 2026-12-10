@@ -12,6 +12,14 @@ const LINKS = [
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const [past, setPast] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setPast(window.scrollY > window.innerHeight * 0.6)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     if (!open) return
@@ -28,7 +36,7 @@ export function Header() {
 
   return (
     <header className="nav fixed inset-x-0 top-0 z-50 h-(--nav) bg-canvas/90 backdrop-blur-md">
-      <div className="wrap relative flex h-full items-center justify-between gap-6">
+      <div className="wrap relative flex h-full items-center gap-4">
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
         </a>
@@ -38,8 +46,16 @@ export function Header() {
             ESTRELA — DEV
           </span>
         </a>
+        <a
+          href="#hero"
+          data-shown={past}
+          tabIndex={past ? undefined : -1}
+          className="tag h-9 shrink-0 gap-1.5 px-3.5 font-sans text-[0.8125rem] tracking-[0.01em] normal-case transition-[opacity,translate,background-color,color] duration-500 ease-enter hover:bg-ink hover:text-canvas data-[shown=false]:pointer-events-none data-[shown=false]:-translate-x-2 data-[shown=false]:opacity-0 max-sm:hidden"
+        >
+          Voltar ao topo ↑
+        </a>
 
-        <div className="flex items-center gap-2 lg:gap-8">
+        <div className="ml-auto flex items-center gap-2 lg:gap-8">
           <nav aria-label="Principal" className="max-lg:hidden">
             <ul className="flex items-center gap-2 text-small font-medium">
               {LINKS.map((link) => (

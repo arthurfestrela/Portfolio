@@ -80,8 +80,8 @@ export function AIEdge() {
   )
 
   return (
-    <section ref={root} id="ai" className="chapter-accent section isolate overflow-hidden rounded-[var(--round)] max-sm:rounded-none" aria-labelledby="ai-h">
-      <StarField className="absolute inset-0 -z-10 size-full text-[#fdf0e3]" />
+    <section ref={root} id="ai" className="chapter-petrol section isolate overflow-hidden rounded-[var(--round)] max-sm:rounded-none" aria-labelledby="ai-h">
+      <StarField className="absolute inset-0 -z-10 size-full text-[#f2ead8]" />
       <div className="wrap relative">
         <SectionHead id="ai-h" sector="S.03 — Diferencial">
           Engenharia <Muted>com IA</Muted>
@@ -94,7 +94,7 @@ export function AIEdge() {
         <ul className="ai-cards grid grid-cols-1 gap-3 lg:grid-cols-3">
           {cards.map((card) => (
             <li key={card.num} className="ai-card flex">
-              <div className="panel flex w-full flex-col gap-4 bg-[#141329]/25 p-6 backdrop-blur-[2px]">
+              <div className="panel flex w-full flex-col gap-4 bg-black/15 p-6 backdrop-blur-[2px]">
                 <div className="flex items-center justify-between">
                   <span className="display text-[3rem] leading-none">{card.num}</span>
                   <span className="seal size-10 text-lg" aria-hidden="true">

@@ -76,7 +76,7 @@ export function Contact() {
             </ul>
           </div>
         </div>
-        <div className="panel mt-[clamp(40px,6vw,88px)] p-[clamp(20px,3vw,40px)]">
+        <div className="panel mt-[clamp(32px,4vw,56px)] p-[clamp(20px,3vw,40px)]">
           <ContactForm />
         </div>
       </div>
