@@ -5,8 +5,8 @@ import App from './App.tsx'
 
 const fontsReady = Promise.race([
   Promise.all([
-    document.fonts.load("800 1em 'Bricolage Grotesque'"),
-    document.fonts.load("400 1em 'DM Sans'"),
+    document.fonts.load("600 1em 'Fraunces'"),
+    document.fonts.load("400 1em 'Instrument Sans'"),
     document.fonts.load("400 1em 'JetBrains Mono'"),
   ]).catch(() => undefined),
   new Promise((r) => setTimeout(r, 1500)),
