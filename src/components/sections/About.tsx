@@ -1,5 +1,4 @@
-import type { CSSProperties } from 'react'
-import { useReveal } from '@/hooks/useReveal'
+import { Muted, SectionHead } from '@/components/ui/SectionHead'
 
 const FACTS = [
   { k: 'Base', v: 'Bahia, Brasil' },
@@ -9,32 +8,28 @@ const FACTS = [
 ]
 
 export function About() {
-  const headRef = useReveal<HTMLDivElement>()
-  const statementRef = useReveal<HTMLParagraphElement>()
-  const factsRef = useReveal<HTMLDivElement>()
-
   return (
-    <section id="about">
-      <div className="wrap">
-        <div ref={headRef} className="section-head reveal">
-          <span className="sector mono">S.04 — Sobre</span>
-          <h2 className="display">
-            Quem <span className="outline">sou</span>
-          </h2>
-        </div>
-        <div className="about-grid">
-          <p ref={statementRef} className="statement reveal">
+    <section id="about" className="section bg-surface-1" aria-labelledby="about-h">
+      <div className="shell">
+        <SectionHead id="about-h" sector="S.04 — Sobre">
+          Quem <Muted>sou</Muted>
+        </SectionHead>
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-6">
+          <p className="text-[clamp(1.75rem,0.9rem+2.6vw,3.25rem)] leading-[1.12] font-medium tracking-[-0.03em] text-pretty text-ink-subtle lg:col-span-7">
             Me chamo Arthur Estrela e sou um desenvolvedor focado em criar soluções digitais que
-            unem <span>estética e performance técnica.</span>
+            unem <span className="text-ink">estética e performance técnica.</span>
           </p>
-          <div ref={factsRef} className="about-facts reveal" style={{ '--d': '0.1s' } as CSSProperties}>
+          <dl className="flex flex-col self-end lg:col-span-4 lg:col-start-9">
             {FACTS.map((fact) => (
-              <div key={fact.k} className="fact">
-                <span className="k mono">{fact.k}</span>
-                <span className="v">{fact.v}</span>
+              <div
+                key={fact.k}
+                className="flex flex-col gap-1 border-b border-hairline py-4 first:border-t sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              >
+                <dt className="eyebrow shrink-0">{fact.k}</dt>
+                <dd className="text-body text-ink sm:text-right">{fact.v}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>

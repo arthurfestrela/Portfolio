@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "./legacy.css";
 
 @custom-variant dark (&:where(html:not(.light), html:not(.light) *));
 
@@ -130,7 +129,7 @@
   --text-display: clamp(3.5rem, 0.5rem + 14vw, 14.5rem);
   --text-display--line-height: 0.95;
   --text-display--letter-spacing: -0.045em;
-  --text-giant: clamp(3rem, 0.5rem + 9vw, 9.5rem);
+  --text-giant: clamp(3rem, 1rem + 5.6vw, 6.5rem);
   --text-giant--line-height: 0.95;
   --text-giant--letter-spacing: -0.045em;
   --text-h2: clamp(1.875rem, 1.1rem + 2.4vw, 3rem);
@@ -157,42 +156,14 @@
 
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
 
-  --color-bg: var(--canvas);
-  --color-fg: var(--ink);
-  --font-body: var(--font-sans);
-  --animate-marquee: marquee 22s linear infinite;
-  --animate-marquee-slow: marquee 34s linear infinite;
-  --animate-marquee-slower: marquee 40s linear infinite reverse;
-  --animate-bootFill: bootFill 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  --animate-pulseDot: pulseDot 2.2s ease-in-out infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
+@keyframes marquee {
+  from {
+    transform: translateX(0);
   }
-  @keyframes bootFill {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-  @keyframes pulseDot {
-    0% {
-      box-shadow: 0 0 0 0 rgb(65 105 225 / 0.55);
-    }
-    65% {
-      box-shadow: 0 0 0 12px rgb(65 105 225 / 0);
-    }
-    100% {
-      box-shadow: 0 0 0 0 rgb(65 105 225 / 0);
-    }
+  to {
+    transform: translateX(-50%);
   }
 }
 
