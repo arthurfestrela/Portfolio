@@ -9,8 +9,8 @@ export function ThemeToggle() {
       type="button"
       title="Alternar tema"
       aria-label="Alternar entre tema claro e escuro"
-      onClick={toggleTheme}
-      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md text-ink-muted transition-colors duration-150 ease-ui hover:bg-surface-2 hover:text-ink"
+      onClick={(e) => toggleTheme(e.currentTarget)}
+      className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border-[1.5px] border-hairline-strong text-ink transition-transform duration-500 ease-enter hover:rotate-45"
     >
       {theme === 'light' ? (
         <svg

@@ -1,6 +1,7 @@
-import { EffectGround } from '@/components/ui/EffectGround'
+import { useRef } from 'react'
 import { Muted, SectionHead } from '@/components/ui/SectionHead'
-import { RAIL, RAIL_ITEM } from '@/presentation/rail'
+import { StarField } from '@/components/motion/StarField'
+import { gsap, SplitText, useGSAP, MOTION_OK } from '@/lib/motion'
 
 interface AICardData {
   num: string
@@ -33,47 +34,86 @@ const cards: AICardData[] = [
   },
 ]
 
-const MESH_PARAMS = { speed: 0, calm: 0.7, calmX: 0.2, calmY: 0.25 }
-
 export function AIEdge() {
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add(MOTION_OK, () => {
+        const split = SplitText.create('.ai-statement', { type: 'words' })
+        gsap.fromTo(
+          split.words,
+          { opacity: 0.18 },
+          {
+            opacity: 1,
+            stagger: 0.1,
+            ease: 'none',
+            scrollTrigger: { trigger: '.ai-statement', start: 'top 80%', end: 'bottom 45%', scrub: true },
+          },
+        )
+        gsap.from('.ai-card', {
+          yPercent: 30,
+          rotate: (i) => [-4, 3, -2][i] ?? 0,
+          autoAlpha: 0,
+          duration: 1.2,
+          stagger: 0.12,
+          scrollTrigger: { trigger: '.ai-cards', start: 'top 85%' },
+        })
+        gsap.utils.toArray<HTMLElement>('.ai-type').forEach((el) => {
+          const text = el.dataset.text ?? ''
+          gsap.fromTo(
+            el,
+            { clipPath: 'inset(0 100% 0 0)' },
+            {
+              clipPath: 'inset(0 0% 0 0)',
+              duration: text.length * 0.035,
+              ease: `steps(${text.length})`,
+              scrollTrigger: { trigger: el, start: 'top 92%' },
+            },
+          )
+        })
+        return () => split.revert()
+      })
+    },
+    { scope: root },
+  )
+
   return (
-    <section id="ai" className="section isolate flex flex-col overflow-hidden" aria-labelledby="ai-h">
-      <EffectGround
-        effect="gradient-mesh"
-        seed={4169}
-        params={MESH_PARAMS}
-        className="absolute inset-0 -z-10 opacity-60"
-      />
-      <div className="wrap relative z-1 flex flex-1 flex-col">
+    <section ref={root} id="ai" className="chapter-accent section isolate overflow-hidden rounded-[var(--round)] max-sm:rounded-none" aria-labelledby="ai-h">
+      <StarField className="absolute inset-0 -z-10 size-full text-[#fdf0e3]" />
+      <div className="wrap relative">
         <SectionHead id="ai-h" sector="S.03 — Diferencial">
           Engenharia <Muted>com IA</Muted>
         </SectionHead>
-        <p className="mb-12 max-w-[52ch] text-statement text-pretty text-ink-muted max-sm:mb-6">
-          Não uso IA como atalho — uso como <em className="not-italic text-ink">ferramenta de engenharia</em>. Domino o Claude
+        <p className="ai-statement mb-[clamp(40px,6vw,88px)] max-w-[30ch] text-[clamp(1.75rem,1rem+2.6vw,3.5rem)] leading-[1.08] font-medium tracking-[-0.02em] text-pretty">
+          Não uso IA como atalho — uso como <em className="not-italic underline decoration-[1.5px] underline-offset-[0.12em]">ferramenta de engenharia</em>. Domino o Claude
           Code e fluxos de desenvolvimento com agentes, o que me permite entregar em dias o que
           levaria semanas, sem abrir mão de arquitetura e qualidade de código.
         </p>
-        <ul className={`mt-auto grid grid-cols-1 gap-6 lg:grid-cols-3 ${RAIL}`}>
+        <ul className="ai-cards grid grid-cols-1 gap-3 lg:grid-cols-3">
           {cards.map((card) => (
-            <li key={card.num} className={`flex ${RAIL_ITEM}`}>
-              <AICard card={card} />
+            <li key={card.num} className="ai-card flex">
+              <div className="panel flex w-full flex-col gap-4 bg-[#141329]/25 p-6 backdrop-blur-[2px]">
+                <div className="flex items-center justify-between">
+                  <span className="display text-[3rem] leading-none">{card.num}</span>
+                  <span className="seal size-10 text-lg" aria-hidden="true">
+                    {card.term.prefix}
+                  </span>
+                </div>
+                <h3 className="display text-h3">{card.title}</h3>
+                <p className="text-body text-pretty text-ink-muted">{card.description}</p>
+                <span data-ui className="mt-auto block min-w-0 rounded-full border-[1.5px] border-hairline-strong px-4 py-3 font-mono text-label break-words">
+                  <b className="font-semibold">{card.term.prefix}</b>{' '}
+                  <span className="ai-type" data-text={card.term.text}>
+                    {card.term.text}
+                  </span>
+                </span>
+              </div>
             </li>
           ))}
         </ul>
       </div>
     </section>
-  )
-}
-
-function AICard({ card }: { card: AICardData }) {
-  return (
-    <div className="card m-nolift flex w-full flex-col gap-3 p-6">
-      <span className="font-mono text-label text-ink-subtle">{card.num}</span>
-      <h3 className="text-h3 font-medium text-ink">{card.title}</h3>
-      <p className="text-body text-pretty text-ink-muted">{card.description}</p>
-      <span data-ui className="mt-auto block min-w-0 rounded-md border border-hairline bg-canvas px-3 py-2.5 font-mono text-label break-words text-ink-muted">
-        <b className="font-medium text-accent-text">{card.term.prefix}</b> {card.term.text}
-      </span>
-    </div>
   )
 }
