@@ -54,6 +54,17 @@ export const certs: Cert[] = [
   },
   {
     langs: [],
+    title: 'Claude Code in Action',
+    metaPrefix: 'O curso completo',
+    metaLabel: 'Instituição',
+    metaValue: 'Anthropic (via Coursera)',
+    percent: 100,
+    progressLabel: 'Conclusão',
+    tags: ['Claude Code', 'Agentes de IA', 'Workflows agênticos'],
+    href: 'https://coursera.org/share/47e5d00f4707147470215224de73e427',
+  },
+  {
+    langs: [],
     title: 'Introduction to Front-End Development',
     metaPrefix: 'O curso completo',
     metaLabel: 'Instituição',

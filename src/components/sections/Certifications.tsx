@@ -38,7 +38,7 @@ export function Certifications() {
           <SectionHead id="certs-h" sector="S.05 — Formação" from="above">
             Certifi<span className="outline-text">cados</span>
           </SectionHead>
-          <ul className={`cert-grid grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4 ${RAIL}`}>
+          <ul className={`cert-grid grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 ${RAIL}`}>
             {certs.map((cert) => (
               <li key={cert.title} className={`flex ${RAIL_ITEM}`}>
                 <CertCard cert={cert} />
