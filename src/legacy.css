@@ -140,35 +140,6 @@
     font-size: clamp(2.4rem, 6vw, 5rem);
   }
 
-  /* ── Faixa cobalt (marquee) ── */
-  .band {
-    background: var(--accent);
-    color: var(--accent-ink);
-    overflow: hidden;
-    padding: 14px 0;
-    transform: rotate(-1.2deg) scale(1.02);
-    border-top: 1px solid var(--accent-ink);
-    border-bottom: 1px solid var(--accent-ink);
-  }
-  .band-track {
-    display: flex;
-    width: max-content;
-    @apply animate-marquee;
-  }
-  .band-track span {
-    @apply font-display;
-    text-transform: uppercase;
-    font-size: 1.4rem;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-    padding-right: 18px;
-  }
-  .band-track span i {
-    font-style: normal;
-    opacity: 0.35;
-    padding-right: 18px;
-  }
-
   /* ── Projetos ── */
   #work {
     padding: clamp(90px, 12vh, 150px) 0 40px;
@@ -344,65 +315,6 @@
     .project {
       min-height: 320px;
     }
-  }
-
-  /* ── Tech ── */
-  #tech {
-    padding: clamp(90px, 12vh, 150px) 0;
-  }
-  .tech-rail {
-    overflow: hidden;
-    margin-bottom: 16px;
-    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  }
-  .tech-track {
-    display: flex;
-    width: max-content;
-    @apply animate-marquee-slow;
-  }
-  .tech-track.reverse {
-    @apply animate-marquee-slower;
-  }
-  .tech-rail:hover .tech-track {
-    animation-play-state: paused;
-  }
-  .tech-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 138px;
-    height: 126px;
-    margin: 0 9px;
-    flex-shrink: 0;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--card);
-    transition: border-color 0.3s, background 0.3s, transform 0.3s;
-  }
-  .tech-card:hover {
-    border-color: var(--accent);
-    background: var(--card-hover);
-    transform: translateY(-5px);
-  }
-  .tech-card img {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-    filter: grayscale(0.55);
-    transition: filter 0.3s;
-  }
-  .tech-card:hover img {
-    filter: grayscale(0);
-  }
-  .tech-card span {
-    @apply font-mono;
-    font-size: 0.58rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
   }
 
   /* ── IA ── */

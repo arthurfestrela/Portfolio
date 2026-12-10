@@ -1,50 +1,54 @@
+import { useState } from 'react'
 import { Marquee } from '@/components/Marquee'
+import { SectionHead } from '@/components/ui/SectionHead'
+import { TechMark } from '@/components/ui/TechMark'
 import { techs, type Tech } from '@/data/techs'
-import { useReveal } from '@/hooks/useReveal'
 
 function TechCard({ tech }: { tech: Tech }) {
   return (
-    <div className="tech-card">
-      <img
-        src={tech.icon}
-        alt={tech.name}
-        loading="lazy"
-        onError={(e) => {
-          e.currentTarget.style.display = 'none'
-        }}
-      />
-      <span>{tech.name}</span>
+    <div className="card m-nolift flex h-52 w-60 shrink-0 flex-col justify-between p-6 max-sm:h-36 max-sm:w-40 max-sm:p-4">
+      <TechMark name={tech.name} src={tech.icon} alt={tech.name} size="lg" />
+      <span className="text-lead font-medium tracking-[-0.01em] text-ink max-sm:text-body">{tech.name}</span>
     </div>
   )
 }
 
 export function TechStack() {
   const reversed = [...techs].reverse()
-  const headRef = useReveal<HTMLDivElement>()
+  const [paused, setPaused] = useState(false)
 
   return (
-    <section id="tech">
-      <div className="wrap">
-        <div ref={headRef} className="section-head reveal">
-          <span className="sector mono">S.02 — Stack</span>
-          <h2 className="display">
-            Tecno<span className="outline">logias</span>
-          </h2>
+    <section id="tech" className="section" aria-labelledby="tech-h">
+      <div className="shell">
+        <SectionHead
+          id="tech-h"
+          sector="S.02 — Stack"
+          aside={
+            <button
+              type="button"
+              aria-label="Pausar animação das tecnologias"
+              aria-pressed={paused}
+              onClick={() => setPaused((p) => !p)}
+              className="marquee-toggle grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-hairline-strong text-ink-muted transition-colors duration-150 ease-ui hover:bg-surface-2 hover:text-ink"
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+                {paused ? <path d="M4 2.5v11l9-5.5z" /> : <path d="M4 2h3v12H4zM9 2h3v12H9z" />}
+              </svg>
+            </button>
+          }
+        >
+          Tecno<span>logias</span>
+        </SectionHead>
+
+        <div className="flex flex-col gap-4" data-paused={paused || undefined}>
+          <Marquee items={techs} renderItem={(tech, key) => <TechCard key={key} tech={tech} />} />
+          <Marquee
+            items={reversed}
+            reverse
+            className="marquee--second"
+            renderItem={(tech, key) => <TechCard key={key} tech={tech} />}
+          />
         </div>
-      </div>
-      <div className="tech-rail">
-        <Marquee
-          trackClassName="tech-track"
-          items={techs}
-          renderItem={(tech, key) => <TechCard key={key} tech={tech} />}
-        />
-      </div>
-      <div className="tech-rail">
-        <Marquee
-          trackClassName="tech-track reverse"
-          items={reversed}
-          renderItem={(tech, key) => <TechCard key={key} tech={tech} />}
-        />
       </div>
     </section>
   )

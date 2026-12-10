@@ -21,8 +21,7 @@ function App() {
       <Header />
 
       <main id="conteudo">
-        <Hero />
-        <CobaltBand />
+        <Hero band={<CobaltBand />} />
         <Projects />
         <TechStack />
         <AIEdge />

@@ -38,7 +38,9 @@ export function Hero({ band }: { band?: ReactNode }) {
         </div>
         </div>
 
-        <dl className="mt-auto grid grid-cols-1 border-t border-hairline pt-6 max-sm:gap-4 sm:grid-cols-[1.35fr_1fr_1fr] sm:pb-8 max-sm:pb-6 max-sm:mt-12">
+        <div className="mt-auto pt-12">
+        {band}
+        <dl className="grid grid-cols-1 border-t border-hairline pt-6 max-sm:gap-4 sm:grid-cols-[1.35fr_1fr_1fr] sm:pb-8 max-sm:pb-6">
           <div className="flex flex-col gap-1.5 sm:pr-6">
             <dt className="eyebrow">Base</dt>
             <dd className="font-mono text-small text-ink tabular-nums">14.86°S / 40.84°W — BA, BR</dd>
@@ -57,8 +59,8 @@ export function Hero({ band }: { band?: ReactNode }) {
             </dd>
           </div>
         </dl>
+        </div>
       </div>
-      {band}
     </section>
   )
 }
