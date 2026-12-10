@@ -1,5 +1,6 @@
 import { EffectGround } from '@/components/ui/EffectGround'
 import { Muted, SectionHead } from '@/components/ui/SectionHead'
+import { RAIL, RAIL_ITEM } from '@/presentation/rail'
 
 interface AICardData {
   num: string
@@ -36,27 +37,29 @@ const MESH_PARAMS = { speed: 0, calm: 0.7, calmX: 0.2, calmY: 0.25 }
 
 export function AIEdge() {
   return (
-    <section id="ai" className="section isolate overflow-hidden" aria-labelledby="ai-h">
+    <section id="ai" className="section isolate flex flex-col overflow-hidden" aria-labelledby="ai-h">
       <EffectGround
         effect="gradient-mesh"
         seed={4169}
         params={MESH_PARAMS}
         className="absolute inset-0 -z-10 opacity-60"
       />
-      <div className="shell">
+      <div className="wrap relative z-1 flex flex-1 flex-col">
         <SectionHead id="ai-h" sector="S.03 — Diferencial">
           Engenharia <Muted>com IA</Muted>
         </SectionHead>
-        <p className="mb-12 max-w-[52ch] text-statement text-pretty text-ink-muted max-sm:mb-8">
+        <p className="mb-12 max-w-[52ch] text-statement text-pretty text-ink-muted max-sm:mb-6">
           Não uso IA como atalho — uso como <em className="not-italic text-ink">ferramenta de engenharia</em>. Domino o Claude
           Code e fluxos de desenvolvimento com agentes, o que me permite entregar em dias o que
           levaria semanas, sem abrir mão de arquitetura e qualidade de código.
         </p>
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <ul className={`mt-auto grid grid-cols-1 gap-6 lg:grid-cols-3 ${RAIL}`}>
           {cards.map((card) => (
-            <AICard key={card.num} card={card} />
+            <li key={card.num} className={`flex ${RAIL_ITEM}`}>
+              <AICard card={card} />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
@@ -64,11 +67,11 @@ export function AIEdge() {
 
 function AICard({ card }: { card: AICardData }) {
   return (
-    <div className="card m-nolift flex flex-col gap-3 p-6">
+    <div className="card m-nolift flex w-full flex-col gap-3 p-6">
       <span className="font-mono text-label text-ink-subtle">{card.num}</span>
       <h3 className="text-h3 font-medium text-ink">{card.title}</h3>
       <p className="text-body text-pretty text-ink-muted">{card.description}</p>
-      <span className="mt-auto block min-w-0 rounded-md border border-hairline bg-canvas px-3 py-2.5 font-mono text-label break-words text-ink-muted">
+      <span data-ui className="mt-auto block min-w-0 rounded-md border border-hairline bg-canvas px-3 py-2.5 font-mono text-label break-words text-ink-muted">
         <b className="font-medium text-accent-text">{card.term.prefix}</b> {card.term.text}
       </span>
     </div>

@@ -4,20 +4,26 @@ import { ExternalArrow } from '@/components/ui/Arrow'
 import { Muted, SectionHead } from '@/components/ui/SectionHead'
 import { TechMark } from '@/components/ui/TechMark'
 import { techIcon } from '@/presentation/techIcons'
+import { RAIL, RAIL_ITEM } from '@/presentation/rail'
 
 export function Projects() {
   return (
-    <section id="work" className="section lg:pb-12" aria-labelledby="work-h">
-      <div className="shell">
+    <section id="work" className="section flex flex-col lg:pb-12" aria-labelledby="work-h">
+      <div className="wrap flex flex-1 flex-col">
         <SectionHead id="work-h" sector="S.01 — Projetos">
           Trabalhos <Muted>selecionados</Muted>
         </SectionHead>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <ul className={`grid grid-cols-1 gap-6 max-sm:mt-auto lg:grid-cols-12 ${RAIL}`}>
           {projects.map((project) => (
-            <ProjectCard key={project.title} project={project} />
+            <li
+              key={project.title}
+              className={`card group flex ${project.href ? '' : 'm-nolift'} ${project.span === 7 ? 'lg:col-span-7' : 'lg:col-span-5'} ${RAIL_ITEM}`}
+            >
+              <ProjectCard project={project} />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
@@ -25,14 +31,13 @@ export function Projects() {
 
 function ProjectCard({ project }: { project: Project }) {
   const Tag = (project.href ? 'a' : 'div') as ElementType
-  const span = project.span === 7 ? 'lg:col-span-7' : 'lg:col-span-5'
 
   return (
     <Tag
       {...(project.href ? { href: project.href, target: '_blank', rel: 'noopener' } : {})}
-      className={`card group flex flex-col gap-4 p-6 ${project.href ? '' : 'm-nolift'} ${span}`}
+      className="flex w-full min-w-0 flex-col gap-3 rounded-[inherit] p-5"
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span
             className="grid size-10 place-items-center rounded-md border border-hairline bg-surface-2 font-mono text-label font-medium text-ink"
@@ -62,7 +67,7 @@ function ProjectCard({ project }: { project: Project }) {
         <p className="max-w-[68ch] text-body text-pretty text-ink-muted">{project.description}</p>
       </div>
 
-      <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 border-t border-hairline pt-4">
+      <div className="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-t border-hairline pt-3">
         <ul className="flex flex-wrap gap-2" aria-label={`Stack de ${project.title}`}>
           {project.stack.map((tech) => (
             <li key={tech} className="chip h-7 pl-1 text-ink">

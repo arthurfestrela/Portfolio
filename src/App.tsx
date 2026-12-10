@@ -23,8 +23,9 @@ function App() {
         <AIEdge />
         <About />
         <Certifications />
-        <Contact />
       </main>
+
+      <Contact />
     </>
   )
 }

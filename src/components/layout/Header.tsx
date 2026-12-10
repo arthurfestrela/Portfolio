@@ -27,12 +27,12 @@ export function Header() {
   }, [open])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-(--nav) border-b border-hairline bg-canvas">
-      <div className="shell relative flex h-full items-center justify-between gap-6">
+    <header className="nav fixed inset-x-0 top-0 z-50 h-(--nav) border-b border-hairline bg-canvas">
+      <div className="wrap relative flex h-full items-center justify-between gap-6">
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
         </a>
-        <a href="#hero" aria-label="Início" className="flex flex-col gap-1 leading-none">
+        <a href="#hero" aria-label="Início" className="flex min-w-0 flex-wrap items-baseline gap-x-2.5 gap-y-1 leading-none">
           <span className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">ARTHUR.E</span>
           <span className="font-mono text-[0.6875rem] tracking-[0.04em] text-ink-subtle">
             ESTRELA — DEV
@@ -75,7 +75,7 @@ export function Header() {
         hidden={!open}
         className="fixed inset-x-0 top-(--nav) bottom-0 overscroll-contain bg-canvas lg:hidden"
       >
-        <ul className="shell flex flex-col pt-4">
+        <ul className="wrap flex flex-col pt-4">
           {LINKS.map((link) => (
             <li key={link.href} className="border-b border-hairline">
               <a

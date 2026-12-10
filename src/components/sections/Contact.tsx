@@ -9,13 +9,13 @@ const SOCIALS = [
 
 export function Contact() {
   return (
-    <footer id="contact" className="section flex flex-col pb-0" aria-labelledby="contact-h">
-      <div className="shell flex flex-1 flex-col">
+    <footer id="contact" className="closing section flex flex-col" aria-labelledby="contact-h">
+      <div className="wrap flex flex-1 flex-col">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="flex flex-col lg:col-span-6">
             <div className="flex items-center gap-2.5">
-              <span className="live-dot" aria-hidden="true" />
               <span className="eyebrow text-ink-muted">Disponível para projetos</span>
+              <span className="live-dot" aria-hidden="true" />
             </div>
             <h2
               id="contact-h"
@@ -52,11 +52,10 @@ export function Contact() {
               ))}
             </ul>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
+          <div className="lg:col-span-5 lg:col-start-8">
             <ContactForm />
           </div>
         </div>
-
         <Footer />
       </div>
     </footer>

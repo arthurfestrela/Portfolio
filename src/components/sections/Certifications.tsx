@@ -3,32 +3,37 @@ import { certs, type Cert } from '@/data/certs'
 import { books, type Book } from '@/data/books'
 import { ExternalArrow } from '@/components/ui/Arrow'
 import { SectionHead } from '@/components/ui/SectionHead'
+import { RAIL, RAIL_ITEM } from '@/presentation/rail'
 
 export function Certifications() {
   return (
-    <section id="certs" className="section [--h:2]" aria-labelledby="certs-h">
-      <div className="shell">
-        <div className="lg:min-h-[calc(100svh-var(--padt)-var(--padb))]">
+    <section id="certs" className="section flex flex-col [--h:2]" aria-labelledby="certs-h">
+      <div className="wrap flex flex-1 flex-col">
+        <div className="flex flex-col max-sm:min-h-[calc(100svh-var(--padt)-var(--padb))] lg:min-h-[calc(100svh-var(--padt)-var(--padb))]">
           <SectionHead id="certs-h" sector="S.05 — Formação">
             Certifi<span>cados</span>
           </SectionHead>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className={`grid grid-cols-1 gap-6 max-sm:mt-auto sm:grid-cols-2 xl:grid-cols-4 ${RAIL}`}>
             {certs.map((cert) => (
-              <CertCard key={cert.title} cert={cert} />
+              <li key={cert.title} className={`flex ${RAIL_ITEM}`}>
+                <CertCard cert={cert} />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
-        <div className="pt-24 lg:pt-[calc(var(--padt)+var(--padb))]">
+        <div className="flex flex-1 flex-col pt-24 max-sm:pt-[calc(var(--padt)+var(--padb))] lg:pt-[calc(var(--padt)+var(--padb))]">
           <div className="mb-10 flex flex-col gap-3 max-sm:mb-8">
             <span className="eyebrow">Leituras</span>
-            <h3 className="text-h2 font-medium text-ink">Livros lidos</h3>
+            <h3 className="text-statement font-medium text-ink">Livros lidos</h3>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          <ul className={`mt-auto grid grid-cols-1 gap-6 md:grid-cols-3 ${RAIL}`}>
             {books.map((book) => (
-              <BookCard key={book.title} book={book} />
+              <li key={book.title} className={`flex ${RAIL_ITEM}`}>
+                <BookCard book={book} />
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </section>
@@ -41,7 +46,7 @@ function CertCard({ cert }: { cert: Cert }) {
   return (
     <Tag
       {...(cert.href ? { href: cert.href, target: '_blank', rel: 'noopener' } : {})}
-      className={`card group flex flex-col gap-5 p-6 ${cert.href ? '' : 'm-nolift'}`}
+      className={`card group flex w-full flex-col gap-5 p-6 ${cert.href ? '' : 'm-nolift'}`}
     >
       {cert.langs.length > 0 && (
         <div className="flex flex-wrap gap-x-3 gap-y-1.5">
@@ -100,8 +105,8 @@ function CertCard({ cert }: { cert: Cert }) {
 
 function BookCard({ book }: { book: Book }) {
   return (
-    <a href={book.href} target="_blank" rel="noopener" className="card group flex flex-col overflow-hidden">
-      <div className="m-zoom grid h-80 place-items-center border-b border-hairline bg-surface-2 p-6 max-sm:h-72">
+    <a href={book.href} target="_blank" rel="noopener" className="card group flex w-full flex-col overflow-hidden">
+      <div className="m-zoom grid h-[26rem] place-items-center border-b border-hairline bg-surface-2 p-6">
         <img
           src={book.cover}
           alt={`Capa do livro ${book.title}`}

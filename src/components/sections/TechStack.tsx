@@ -6,9 +6,9 @@ import { techs, type Tech } from '@/data/techs'
 
 function TechCard({ tech }: { tech: Tech }) {
   return (
-    <div className="card m-nolift flex h-52 w-60 shrink-0 flex-col justify-between p-6 max-sm:h-36 max-sm:w-40 max-sm:p-4">
-      <TechMark name={tech.name} src={tech.icon} alt={tech.name} size="lg" />
-      <span className="text-lead font-medium tracking-[-0.01em] text-ink max-sm:text-body">{tech.name}</span>
+    <div className="flex w-48 shrink-0 flex-col items-start gap-4 max-sm:w-32 motion-reduce:w-auto">
+      <TechMark name={tech.name} src={tech.icon} alt={tech.name} size="xl" />
+      <span className="text-h3 font-medium tracking-[-0.01em] text-ink max-sm:text-body">{tech.name}</span>
     </div>
   )
 }
@@ -18,8 +18,8 @@ export function TechStack() {
   const [paused, setPaused] = useState(false)
 
   return (
-    <section id="tech" className="section" aria-labelledby="tech-h">
-      <div className="shell">
+    <section id="tech" className="section flex flex-col" aria-labelledby="tech-h">
+      <div className="wrap flex flex-1 flex-col">
         <SectionHead
           id="tech-h"
           sector="S.02 — Stack"
@@ -40,7 +40,7 @@ export function TechStack() {
           Tecno<span>logias</span>
         </SectionHead>
 
-        <div className="flex flex-col gap-4" data-paused={paused || undefined}>
+        <div className="mt-auto flex flex-col gap-12" data-paused={paused || undefined}>
           <Marquee items={techs} renderItem={(tech, key) => <TechCard key={key} tech={tech} />} />
           <Marquee
             items={reversed}
