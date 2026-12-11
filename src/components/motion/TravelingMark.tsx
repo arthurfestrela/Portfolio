@@ -34,7 +34,7 @@ export function TravelingMark() {
           scale: pose.scale,
           ease: 'none',
           immediateRender: false,
-          scrollTrigger: { trigger: pose.id, start: 'top 75%', end: 'top 10%', scrub: 1.2 },
+          scrollTrigger: { trigger: pose.id, start: 'top 95%', end: 'top 15%', scrub: 1.2 },
         })
       })
       gsap.to('.mark-star', { rotate: 360, duration: 14, ease: 'none', repeat: -1, transformOrigin: '50% 50%' })
