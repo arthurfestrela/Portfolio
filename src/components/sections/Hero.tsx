@@ -3,6 +3,7 @@ import { Arrow } from '@/components/ui/Arrow'
 import { Clock } from '@/components/ui/Clock'
 import { Star } from '@/components/ui/Star'
 import { Magnetic } from '@/components/motion/Magnetic'
+import { LivingPortrait } from '@/components/motion/LivingPortrait'
 import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK } from '@/lib/motion'
 
 export function Hero() {
@@ -44,15 +45,11 @@ export function Hero() {
           },
         )
 
-        gsap
-          .timeline({
-            defaults: { ease: 'none' },
-            scrollTrigger: { trigger: root.current, start: 'top top', end: () => `+=${window.innerHeight * 0.42}`, scrub: 0.5, invalidateOnRefresh: true },
-          })
-          .fromTo('.hero-photo-img', { filter: 'grayscale(0) contrast(1) brightness(1)' }, { filter: 'grayscale(1) contrast(1.5) brightness(0.9)', duration: 0.45 }, 0)
-          .fromTo('.hero-sil', { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.35)
-          .fromTo('.hero-photo-img', { opacity: 1 }, { opacity: 0, duration: 0.2 }, 0.6)
-          .to('.hero-photo-inner', { yPercent: -6, scale: 1.04, duration: 1 }, 0)
+        gsap.to('.hero-photo-inner', {
+          yPercent: -8,
+          ease: 'none',
+          scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true },
+        })
 
         gsap.to('.hero-name', {
           yPercent: -12,
@@ -87,7 +84,9 @@ export function Hero() {
             </p>
           </div>
 
-          <h1 id="hero-h" className="hero-name display relative z-1 mt-[clamp(16px,2.5vw,36px)] flex flex-col text-mega text-ink">
+          <div className="mt-[clamp(16px,2.5vw,36px)] grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-[clamp(20px,3vw,48px)]">
+          <div className="@container flex min-w-0 flex-col">
+          <h1 id="hero-h" className="hero-name display relative z-1 flex flex-col text-[min(21cqi,15rem)] leading-[0.86] tracking-[-0.045em] text-ink">
             <span className="hero-top block">ARTHUR</span>
             <span className="hero-low-wrap relative block">
               <span className="hero-low outline-text block">ESTRELA</span>
@@ -97,7 +96,7 @@ export function Hero() {
             </span>
           </h1>
 
-          <div className="relative z-1 mt-[clamp(20px,3vw,44px)] flex flex-col items-start gap-6 md:max-w-[58%]">
+          <div className="relative z-1 mt-[clamp(20px,3vw,44px)] flex flex-col items-start gap-6">
             <p className="hero-lead max-w-[36rem] text-lead text-pretty text-ink-muted">
               Construo <strong className="font-semibold text-ink">produtos SaaS e experiências digitais</strong> que unem estética
               precisa e performance técnica — do primeiro protótipo ao deploy em produção.
@@ -112,19 +111,12 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="hero-photo pointer-events-none absolute right-[clamp(8px,4vw,72px)] bottom-0 z-0 h-[86%] max-md:hidden" aria-hidden="true">
-            <div className="hero-photo-inner relative h-full origin-bottom">
-              <img
-                src="/images/arthur.webp"
-                alt=""
-                width={443}
-                height={759}
-                decoding="async"
-                fetchPriority="high"
-                className="hero-photo-img h-full w-auto object-contain object-bottom"
-              />
-              <div className="hero-sil absolute inset-0 bg-accent opacity-0 [mask-image:url(/images/arthur.webp)] [mask-position:bottom] [mask-repeat:no-repeat] [mask-size:contain]" />
+          </div>
+          <div className="hero-photo relative w-[min(100%,280px)] self-end max-md:mx-auto md:w-[clamp(220px,25vw,380px)]">
+            <div className="hero-photo-inner">
+              <LivingPortrait className="w-full rounded-[calc(var(--round)-10px)] border-[1.5px] border-hairline-strong bg-[#1d1a17]" />
             </div>
+          </div>
           </div>
         </div>
 
