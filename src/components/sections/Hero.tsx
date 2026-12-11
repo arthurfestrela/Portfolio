@@ -114,7 +114,7 @@ export function Hero() {
           </div>
           <div className="hero-photo relative w-[min(100%,280px)] self-end max-md:mx-auto md:w-[clamp(220px,25vw,380px)]">
             <div className="hero-photo-inner">
-              <LivingPortrait className="w-full rounded-[calc(var(--round)-10px)] border-[1.5px] border-hairline-strong bg-[#1d1a17]" />
+              <LivingPortrait className="w-full rounded-[calc(var(--round)-10px)] border-[1.5px] border-hairline-strong bg-surface-2" />
             </div>
           </div>
           </div>

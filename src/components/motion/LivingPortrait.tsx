@@ -60,7 +60,7 @@ void main() {
   vec4 col = texture2D(img, suv);
   float glow = 0.5 + 0.5 * sin(t * 0.6);
   float warm = smoothstep(900.0, 0.0, distance(px, vec2(80.0 + glow * 60.0, 60.0)));
-  col.rgb += vec3(0.11, 0.055, 0.0) * warm * (0.55 + glow * 0.45);
+  col.rgb += vec3(0.05, 0.025, 0.0) * warm * (0.55 + glow * 0.45);
   col.rgb *= 0.97 + 0.03 * glow;
   gl_FragColor = col;
 }`
